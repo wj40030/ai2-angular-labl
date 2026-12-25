@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:40031
+
+### Pobierz wszystkie zadania
+GET {{baseUrl}}/todos
+
+### Pobierz zadanie o ID 1
+GET {{baseUrl}}/todos/1
+
+### Pobierz nieukończone zadania
+GET {{baseUrl}}/todos?completed=false
+
+### Pobierz niezarchiwizowane zadania
+GET {{baseUrl}}/todos?archived=false
+
+### Dodaj nowe zadanie
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "Nauczyć się HTTP Client",
+  "deadline": "2027-01-01",
+  "completed": false,
+  "archived": false
+}
+
+### Zmiana statusu zadania na skończone
+PUT http://localhost:40031/todos/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Hello World",
+  "deadline": "1900-01-01",
+  "completed": true,
+  "archived": false
+}
+
+### Zmiana statusu zadania na zarchiwizowane
+PUT http://localhost:40031/todos/2
+Content-Type: application/json
+
+{
+  "id": 2,
+  "title": "Hello Again World",
+  "deadline": "2000-01-01",
+  "completed": false,
+  "archived": true
+}
+
+### Usuń zadanie
+DELETE {{baseUrl}}/todos/2
